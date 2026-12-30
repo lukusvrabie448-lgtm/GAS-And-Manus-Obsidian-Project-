@@ -1,0 +1,6 @@
+{
+  "name": "Obsidian",
+  "description": "Matte Black Liquid Glass music streaming player with live Audius & Jamendo proxy, real-time 10-band EQ, slowed + reverb engine, synced lyrics, artist drop alerts, and 2027 resolutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

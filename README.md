@@ -1,11 +1,37 @@
-<div align="center">
+# Obsidian Music Player
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Obsidian is a dark, editorial listening archive for discovering, organizing, and playing music. The app includes a responsive player, library and playlist views, lyrics, room listening, themes, and optional catalog integrations.
 
-  <h1>Built with AI Studio</h2>
+## Requirements
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- Node.js 22 or later
+- npm
+- Firebase project settings for authentication and Firestore features
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Run locally
 
-</div>
+```bash
+npm install
+cp .env.example .env
+# Fill in the values required for your environment.
+npm run dev
+```
+
+The development server starts the app and API through `server.ts`. Keep real credentials in `.env` or your deployment platform's secret store; never commit them.
+
+## Environment configuration
+
+See [`.env.example`](.env.example) for the supported variables. Firebase client settings are in `firebase-applet-config.json`; Firebase deployment/rules references are kept in `firebase-blueprint.json` and `firestore.rules`. Optional catalog integrations can be left unset when unused.
+
+## Checks
+
+```bash
+npm run lint
+npm run build
+```
+
+## Project notes
+
+- [`requirements.md`](requirements.md) records the current product requirements.
+- [`architecture.md`](architecture.md) describes the UI and implementation direction.
+- `security_spec.md` documents security assumptions for the project.

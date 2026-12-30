@@ -1,0 +1,288 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, theme preference, lyrics mode, listening metrics, and 2027 intro flag.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 64 },
+        "email": { "type": "string", "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 512 },
+        "theme": {
+          "type": "string",
+          "enum": ["obsidian-silver", "titanium-ice", "graphite-amber", "slate-emerald", "ash-rose"]
+        },
+        "lyricsMode": { "type": "string", "enum": ["synced", "plain", "off"] },
+        "browserNotifications": { "type": "boolean" },
+        "hasSeenNyAnim": { "type": "boolean" },
+        "totalMinutesListened": { "type": "number" },
+        "discoveredGenres": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "photoURL",
+        "theme",
+        "lyricsMode",
+        "browserNotifications",
+        "hasSeenNyAnim",
+        "totalMinutesListened",
+        "discoveredGenres",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AudioSettings": {
+      "title": "AudioSettings",
+      "description": "Persisted 10-band EQ curve, playback rate, pitch preservation, reverb mix, and master volume.",
+      "type": "object",
+      "properties": {
+        "eqBands": { "type": "array" },
+        "eqPreset": {
+          "type": "string",
+          "enum": ["Flat", "Bass Boost", "Vocal", "Late Night", "Treble Boost", "Custom"]
+        },
+        "eqEnabled": { "type": "boolean" },
+        "playbackRate": { "type": "number" },
+        "preservesPitch": { "type": "boolean" },
+        "reverbMix": { "type": "number" },
+        "volume": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "eqBands",
+        "eqPreset",
+        "eqEnabled",
+        "playbackRate",
+        "preservesPitch",
+        "reverbMix",
+        "volume",
+        "updatedAt"
+      ]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "User-created playlist holding a bounded list of online track references.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "coverUrl": { "type": "string", "maxLength": 512 },
+        "tracks": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "coverUrl", "tracks", "createdAt", "updatedAt"]
+    },
+    "LibraryTrack": {
+      "title": "LibraryTrack",
+      "description": "Per-user liked status and play count for an online track.",
+      "type": "object",
+      "properties": {
+        "source": { "type": "string", "enum": ["audius", "jamendo", "youtube"] },
+        "trackId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "artistId": { "type": "string", "maxLength": 80 },
+        "artistName": { "type": "string", "maxLength": 120 },
+        "artistAvatar": { "type": "string", "maxLength": 512 },
+        "albumName": { "type": "string", "maxLength": 160 },
+        "coverUrl": { "type": "string", "maxLength": 512 },
+        "duration": { "type": "number" },
+        "bpm": { "type": "number" },
+        "genre": { "type": "string", "maxLength": 60 },
+        "releaseDate": { "type": "string", "maxLength": 40 },
+        "liked": { "type": "boolean" },
+        "playCount": { "type": "number" },
+        "lastPlayedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "source",
+        "trackId",
+        "title",
+        "artistId",
+        "artistName",
+        "coverUrl",
+        "duration",
+        "genre",
+        "liked",
+        "playCount",
+        "lastPlayedAt"
+      ]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "Followed artist record used for automatic new-release notifications.",
+      "type": "object",
+      "properties": {
+        "source": { "type": "string", "enum": ["audius", "jamendo", "youtube"] },
+        "artistId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "artistName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "artistAvatar": { "type": "string", "maxLength": 512 },
+        "lastSeenTrackId": { "type": "string", "maxLength": 80 },
+        "notifyEnabled": { "type": "boolean" },
+        "followedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "source",
+        "artistId",
+        "artistName",
+        "artistAvatar",
+        "lastSeenTrackId",
+        "notifyEnabled",
+        "followedAt"
+      ]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Artist new-release drop notification delivered to the user.",
+      "type": "object",
+      "properties": {
+        "source": { "type": "string", "enum": ["audius", "jamendo", "youtube"] },
+        "artistId": { "type": "string", "maxLength": 80 },
+        "artistName": { "type": "string", "maxLength": 120 },
+        "trackId": { "type": "string", "maxLength": 64 },
+        "trackTitle": { "type": "string", "maxLength": 180 },
+        "coverUrl": { "type": "string", "maxLength": 512 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "source",
+        "artistId",
+        "artistName",
+        "trackId",
+        "trackTitle",
+        "coverUrl",
+        "read",
+        "createdAt"
+      ]
+    },
+    "Resolution": {
+      "title": "Resolution",
+      "description": "User-selected or custom 2027 New Year's listening resolution.",
+      "type": "object",
+      "properties": {
+        "year": { "type": "number" },
+        "type": { "type": "string", "enum": ["minutes", "follows", "genres", "playlists", "custom"] },
+        "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "targetValue": { "type": "number" },
+        "currentValue": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["year", "type", "label", "targetValue", "currentValue", "completed", "createdAt"]
+    },
+    "DirectoryUser": {
+      "title": "DirectoryUser",
+      "description": "Minimal non-PII user lookup entry used for inviting friends to listening rooms.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 64 },
+        "displayNameLower": { "type": "string", "maxLength": 64 },
+        "photoURL": { "type": "string", "maxLength": 512 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "displayNameLower", "photoURL", "updatedAt"]
+    },
+    "EmailIndexEntry": {
+      "title": "EmailIndexEntry",
+      "description": "Exact-match hashed email lookup record returning only minimal user identity.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 64 },
+        "photoURL": { "type": "string", "maxLength": 512 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "photoURL", "updatedAt"]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "Collaborative real-time listening room with host playback sync and member/invite lists.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 200 },
+        "hostUid": { "type": "string", "maxLength": 128 },
+        "hostName": { "type": "string", "maxLength": 64 },
+        "memberUids": { "type": "array" },
+        "invitedUids": { "type": "array" },
+        "isPublic": { "type": "boolean" },
+        "playbackState": { "type": "string", "enum": ["playing", "paused"] },
+        "positionSec": { "type": "number" },
+        "lastSyncedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "hostUid", "hostName", "memberUids", "invitedUids", "isPublic", "playbackState", "positionSec", "lastSyncedAt", "createdAt", "updatedAt"]
+    },
+    "RoomQueueItem": {
+      "title": "RoomQueueItem",
+      "description": "Track queued inside a collaborative room with real-time upvoting.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "source": { "type": "string", "enum": ["audius", "jamendo", "youtube"] },
+        "title": { "type": "string", "maxLength": 180 },
+        "artistName": { "type": "string", "maxLength": 120 },
+        "addedByUid": { "type": "string", "maxLength": 128 },
+        "addedByName": { "type": "string", "maxLength": 64 },
+        "voterUids": { "type": "array" },
+        "voteCount": { "type": "number" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "source", "title", "artistName", "addedByUid", "addedByName", "voterUids", "voteCount", "addedAt"]
+    }
+  },
+  "firestore": {
+    "/userDirectory/{uid}": {
+      "schema": { "$ref": "#/entities/DirectoryUser" },
+      "description": "Non-PII display name directory for inviting Obsidian users into listening rooms."
+    },
+    "/userEmailIndex/{emailHash}": {
+      "schema": { "$ref": "#/entities/EmailIndexEntry" },
+      "description": "Exact-match SHA-256 email index preventing email list scraping."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/Room" },
+      "description": "Shared real-time listening rooms with host-synced playback."
+    },
+    "/rooms/{roomId}/queue/{itemId}": {
+      "schema": { "$ref": "#/entities/RoomQueueItem" },
+      "description": "Collaborative voting queue inside a listening room."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Strictly owner-only user profile containing account preferences and PII."
+    },
+    "/users/{uid}/audioSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AudioSettings" },
+      "description": "Owner-only Web Audio EQ, speed, pitch, reverb, and volume configuration."
+    },
+    "/users/{uid}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/Playlist" },
+      "description": "Owner-only saved playlists."
+    },
+    "/users/{uid}/libraryTracks/{trackKey}": {
+      "schema": { "$ref": "#/entities/LibraryTrack" },
+      "description": "Owner-only liked songs and recently played track metadata."
+    },
+    "/users/{uid}/follows/{artistKey}": {
+      "schema": { "$ref": "#/entities/Follow" },
+      "description": "Owner-only followed artists with lastSeenTrackId for drop detection."
+    },
+    "/users/{uid}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Owner-only artist release drop notifications."
+    },
+    "/users/{uid}/resolutions/{resolutionId}": {
+      "schema": { "$ref": "#/entities/Resolution" },
+      "description": "Owner-only 2027 music resolutions and live progress."
+    }
+  }
+}
